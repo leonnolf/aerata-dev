@@ -1,0 +1,1 @@
+Zet hier aerata_stream.py (uit de Execute DAT in TouchDesigner) en verwijder dit bestand.
