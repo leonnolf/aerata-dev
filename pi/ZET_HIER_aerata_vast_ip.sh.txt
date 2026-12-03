@@ -1,1 +1,0 @@
-Zet hier aerata_vast_ip.sh en verwijder dit bestand.
