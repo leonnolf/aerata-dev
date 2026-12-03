@@ -1,0 +1,48 @@
+---
+import '../styles/paneel.css';
+---
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AERATA bediening</title>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1><span>AERATA</span> bediening</h1>
+    <div class="sub">Status wordt elke 5 seconden vernieuwd.</div>
+  </div>
+  <div class="groep">
+    <button onclick="alles('test', this)">Testbeeld naar alle beamers</button>
+    <button onclick="alles('herstart_stream', this)">Alle streams herstarten</button>
+    <button class="gevaar" onclick="alles('afsluiten', this)">Alle Pi's afsluiten</button>
+  </div>
+</header>
+
+<div class="kaarten" id="kaarten"></div>
+
+<h2>STREAMS voor TouchDesigner</h2>
+<p class="uitleg">Plak dit in execute1 (rechtermuisknop, Edit Contents) in de plaats van het oude STREAMS-blok. Zet bij een testbeeld eerst Frame End van execute1 even op Off, anders sturen ze door elkaar.</p>
+<pre id="streams"></pre>
+<div class="rij"><button onclick="kopieer()">Kopieer</button></div>
+
+<h2>Toestellen</h2>
+<div class="tabelwrap">
+<table>
+  <thead><tr><th>Naam</th><th>Model</th><th>Gebruiker</th><th>IP</th><th>TOP in TouchDesigner</th><th></th></tr></thead>
+  <tbody id="rijen"></tbody>
+</table>
+</div>
+<div class="rij">
+  <button onclick="nieuweRij()">+ Toestel toevoegen</button>
+  <button class="hoofd" onclick="bewaarLijst()">Opslaan</button>
+</div>
+</div>
+<div id="melding"></div>
+
+<script is:inline src="/paneel.js"></script>
+</body>
+</html>

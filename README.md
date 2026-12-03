@@ -110,6 +110,8 @@ Wat het script doet: GStreamer installeren, een dienst `aerata-beamer` maken die
 
 ### 4. Bedieningspaneel (optioneel)
 
+Keuze: het Python-paneel hieronder, of de Astro-versie in `bediening-astro/` (zie de README daar).
+
 ```bash
 python3 bediening/aerata_bediening.py
 ```

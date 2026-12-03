@@ -1,0 +1,54 @@
+:root{
+  --bg:#f4f2f5; --paneel:#ffffff; --tekst:#1d1a21; --zacht:#6b6473; --lijn:#e2dde6;
+  --roze:#d6336c; --paars:#7048e8; --blauw:#1c7ed6;
+  --ok:#2b8a3e; --okbg:#e6f4ea; --let:#b35c00; --letbg:#fff1e0; --fout:#c92a2a; --foutbg:#fdeaea;
+  --knop:#efebf2; --knophover:#e4dfe9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141217; --paneel:#1e1b22; --tekst:#efeaf3; --zacht:#a39cab; --lijn:#2f2a35;
+    --roze:#f06595; --paars:#9775fa; --blauw:#4dabf7;
+    --ok:#69db7c; --okbg:#1b2e20; --let:#ffa94d; --letbg:#33240f; --fout:#ff8787; --foutbg:#3a1a1c;
+    --knop:#2a2630; --knophover:#353040;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tekst);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:20px}
+h1{font-size:22px;margin:0;letter-spacing:.02em}
+h1 span{background:linear-gradient(90deg,var(--roze),var(--paars),var(--blauw));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--zacht);font-size:13px}
+.groep{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--zacht);margin:28px 0 10px}
+.kaarten{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.kaart{background:var(--paneel);border:1px solid var(--lijn);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.kaart.slecht{border-color:var(--fout);box-shadow:0 0 0 2px var(--foutbg)}
+.kop{display:flex;align-items:center;gap:10px}
+.stip{width:10px;height:10px;border-radius:50%;background:var(--zacht);flex:none}
+.stip.ok{background:var(--ok)} .stip.let{background:var(--let)} .stip.fout{background:var(--fout)}
+.naam{font-weight:600;font-size:16px}
+.model{margin-left:auto;font-size:12px;color:var(--zacht);border:1px solid var(--lijn);border-radius:20px;padding:1px 8px}
+.adres{color:var(--zacht);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all}
+.feiten{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
+.feiten dt{color:var(--zacht)} .feiten dd{margin:0}
+.lab{display:inline-block;padding:0 7px;border-radius:5px;font-size:12.5px}
+.lab.ok{background:var(--okbg);color:var(--ok)} .lab.let{background:var(--letbg);color:var(--let)} .lab.fout{background:var(--foutbg);color:var(--fout)}
+.knoppen{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;border:1px solid var(--lijn);background:var(--knop);color:var(--tekst);border-radius:8px;padding:6px 10px;cursor:pointer}
+button:hover{background:var(--knophover)}
+button:disabled{opacity:.5;cursor:wait}
+button.gevaar{color:var(--fout)}
+button.hoofd{background:var(--paars);border-color:var(--paars);color:#fff}
+.hint{font-size:12.5px;color:var(--fout);background:var(--foutbg);padding:6px 8px;border-radius:6px}
+.tabelwrap{overflow-x:auto;background:var(--paneel);border:1px solid var(--lijn);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--lijn);text-align:left}
+th{font-size:12px;color:var(--zacht);font-weight:600}
+td input,td select{font:inherit;width:100%;background:var(--bg);color:var(--tekst);border:1px solid var(--lijn);border-radius:6px;padding:5px 7px}
+.rij{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+pre{background:var(--paneel);border:1px solid var(--lijn);border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;margin:0}
+.uitleg{color:var(--zacht);font-size:13px;max-width:70ch}
+#melding{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tekst);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13.5px;max-width:min(90vw,560px);opacity:0;transition:opacity .2s;pointer-events:none}
+#melding.toon{opacity:1}
